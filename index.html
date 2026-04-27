@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreenMart 🌱 - Buy Plants Online</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     NAVIGATION
+============================================================ -->
+<nav id="main-nav" style="display:none">
+  <div class="nav-brand" onclick="goHome()">🌱 <span>Green</span>Mart</div>
+  <div class="nav-actions" id="nav-actions"></div>
+</nav>
+
+<!-- ============================================================
+     PAGE: LANDING
+============================================================ -->
+<div class="page active" id="page-landing">
+  <nav style="background:var(--green-dark);padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:68px;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(0,0,0,.18)">
+    <div class="nav-brand">🌱 <span>Green</span>Mart</div>
+    <div style="display:flex;gap:12px">
+      <button class="nav-btn" onclick="showPage('page-user-login')">Login</button>
+      <button class="nav-btn primary" onclick="showPage('page-user-register')">Get Started</button>
+      <button class="nav-btn" onclick="adminLogin()" style="border-color:var(--accent);color:var(--accent)">Admin</button>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-leaves" id="hero-leaves"></div>
+    <div class="hero-content">
+      <div class="hero-tag">🌿 India's Green Marketplace</div>
+      <h1 class="hero-title">Grow Your World with <span class="highlight">GreenMart</span></h1>
+      <p class="hero-subtitle">Shop premium plants, seeds, fruits & vegetables — delivered fresh to your doorstep. Nature's best, just a click away.</p>
+      <div class="hero-btns">
+        <button class="btn btn-accent" onclick="showPage('page-user-register')">🛒 Start Shopping</button>
+        <button class="btn btn-outline" style="border-color:rgba(255,255,255,0.5);color:white" onclick="showPage('page-user-login')">🔑 Sign In</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container section">
+    <div style="text-align:center;margin-bottom:36px">
+      <h2 style="font-size:2rem;color:var(--green-dark);margin-bottom:10px">Why Choose GreenMart?</h2>
+      <p style="color:var(--text-light);max-width:520px;margin:0 auto">We bring nature closer to you with quality plants and easy online shopping.</p>
+    </div>
+    <div class="feature-cards">
+      <div class="feature-card">
+        <div class="feature-icon">🌱</div>
+        <h3>Fresh Plants</h3>
+        <p>Hand-picked, healthy plants sourced from trusted nurseries across India.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🚚</div>
+        <h3>Fast Delivery</h3>
+        <p>Your plants arrive safely packaged and delivered in perfect condition.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌾</div>
+        <h3>All Categories</h3>
+        <p>Fruits, vegetables, seeds, indoor plants and much more to explore.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💚</div>
+        <h3>Eco-Friendly</h3>
+        <p>We use sustainable packaging and support green initiatives always.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="foot-brand">🌱 GreenMart</div>
+    <p style="font-size:0.88rem;margin-top:4px">© 2026 GreenMart. All rights reserved. | Made with 💚 in Tamil Nadu
+       || MADE BY Harikumar Nagaraj 
+    </p>
+  </footer>
+</div>
+
+<!-- ============================================================
+     PAGE: USER REGISTER
+============================================================ -->
+<div class="page" id="page-user-register">
+  <div class="auth-wrap">
+    <div class="auth-box">
+      <div class="auth-logo">
+        <div class="logo-text">🌱 GreenMart</div>
+        <div class="logo-sub">Create your account</div>
+      </div>
+      <div id="reg-alert"></div>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="reg-name" placeholder="Enter your full name">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="reg-email" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="reg-phone" placeholder="10-digit mobile number">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="reg-password" placeholder="Min 6 characters">
+      </div>
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <input type="password" id="reg-confirm" placeholder="Re-enter password">
+      </div>
+      <button class="btn btn-primary w-full" onclick="registerUser()">🌿 Create Account</button>
+      <div class="auth-switch">Already have an account? <a onclick="showPage('page-user-login')">Sign In</a></div>
+      <div class="auth-switch" style="margin-top:8px"><a onclick="showPage('page-landing')">← Back to Home</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE: USER LOGIN
+============================================================ -->
+<div class="page" id="page-user-login">
+  <div class="auth-wrap">
+    <div class="auth-box">
+      <div class="auth-logo">
+        <div class="logo-text">🌱 GreenMart</div>
+        <div class="logo-sub">Welcome back!</div>
+      </div>
+      <div id="login-alert"></div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="login-email" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="login-password" placeholder="Your password">
+      </div>
+      <button class="btn btn-primary w-full" onclick="loginUser()">🌿 Sign In</button>
+      <div class="auth-switch">New to GreenMart? <a onclick="showPage('page-user-register')">Create Account</a></div>
+      <div class="auth-switch" style="margin-top:8px"><a onclick="showPage('page-landing')">← Back to Home</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE: USER DASHBOARD
+============================================================ -->
+<div class="page" id="page-user-dashboard">
+  <div id="user-nav-placeholder"></div>
+  <div class="page-header">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+      <div>
+        <h1>🌿 Browse Plants</h1>
+        <p>Find the perfect plant for your home & garden</p>
+      </div>
+      <button class="cart-badge" onclick="showPage('page-cart')" style="display:flex; align-items:center; gap:8px;">
+        <span>🛒</span> View Cart <span class="cart-count" id="header-cart-count">0</span>
+      </button>
+    </div>
+  </div>
+  <div class="container">
+    <div class="search-bar-wrap">
+      <input class="search-input" type="text" id="search-input" placeholder="🔍 Search plants..." oninput="filterProducts()">
+      <div class="category-filters" id="category-filters"></div>
+    </div>
+    <div id="products-grid" class="products-grid"></div>
+  </div>
+  <div style="height:40px"></div>
+</div>
+
+<!-- ============================================================
+     PAGE: PRODUCT DETAIL
+============================================================ -->
+<div class="page" id="page-product-detail">
+  <div id="product-detail-content"></div>
+</div>
+
+<!-- ============================================================
+     PAGE: CART
+============================================================ -->
+<div class="page" id="page-cart">
+  <div class="page-header">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
+      <button class="nav-btn" onclick="showPage('page-user-dashboard')" style="display:flex; align-items:center; gap:6px;">
+        ← Back
+      </button>
+      <div>
+        <h1>🛒 My Cart</h1>
+        <p>Review your selected items</p>
+      </div>
+      <div style="width:80px"></div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="cart-layout">
+      <div id="cart-items-list"></div>
+      <div>
+        <div class="order-summary">
+          <h3>Order Summary</h3>
+          <div id="order-summary-content"></div>
+          <button class="btn btn-primary w-full mt-16" onclick="showPage('page-order')">Proceed to Order →</button>
+          <button class="btn btn-outline w-full mt-8" onclick="showPage('page-user-dashboard')">Continue Shopping</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE: ORDER (Checkout)
+============================================================ -->
+<div class="page" id="page-order">
+  <div class="page-header">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
+      <button class="nav-btn" onclick="showPage('page-cart')" style="display:flex; align-items:center; gap:6px;">
+        ← Back
+      </button>
+      <div>
+        <h1>📋 Place Order</h1>
+        <p>Fill in your delivery details</p>
+      </div>
+      <div style="width:80px"></div>
+    </div>
+  </div>
+  <div class="order-form-wrap">
+    <div class="order-form">
+      <h2>Delivery Details</h2>
+      <div id="order-items-preview"></div>
+      <div id="order-alert"></div>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="ord-name" placeholder="Recipient name">
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="ord-phone" placeholder="Mobile number">
+      </div>
+      <div class="form-group">
+        <label>Delivery Address</label>
+        <textarea id="ord-address" placeholder="House No., Street, Area, City"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Pincode</label>
+        <input type="text" id="ord-pincode" placeholder="6-digit pincode">
+      </div>
+      <div class="form-group">
+        <label>Payment Method</label>
+        <div class="payment-option selected" id="pay-cod" onclick="selectPayment('cod')">
+          <input type="radio" name="payment" checked> 💵 Cash on Delivery
+        </div>
+      </div>
+      <div class="mt-24">
+        <div id="ord-total-display" style="font-size:1.1rem;font-weight:700;color:var(--green-mid);margin-bottom:16px"></div>
+        <button class="btn btn-accent w-full" onclick="placeOrder()">✅ Place Order</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE: ORDER NOTIFICATION
+============================================================ -->
+<div class="page" id="page-notification">
+  <div class="notif-wrap">
+    <div class="notif-icon">✅</div>
+    <h1 class="notif-title">Order Placed!</h1>
+    <p class="notif-body">Your GreenMart order has been successfully placed. We'll process it shortly and keep you updated.</p>
+    <div class="notif-card" id="notif-order-details"></div>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="showPage('page-my-orders')">📦 View My Orders</button>
+      <button class="btn btn-outline" onclick="showPage('page-user-dashboard')">🌿 Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE: MY ORDERS
+============================================================ -->
+<div class="page" id="page-my-orders">
+  <div class="page-header">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center;">
+      <button class="nav-btn" onclick="showPage('page-user-dashboard')" style="display:flex; align-items:center; gap:6px;">
+        ← Back
+      </button>
+      <div>
+        <h1>📦 My Orders</h1>
+        <p>Track all your GreenMart orders</p>
+      </div>
+      <div style="width:80px"></div>
+    </div>
+  </div>
+  <div class="orders-list" id="orders-list-content"></div>
+</div>
+
+<!-- ============================================================
+     PAGE: ADMIN LOGIN
+============================================================ -->
+<div class="page" id="page-admin-login">
+  <div class="auth-wrap" style="background:linear-gradient(160deg,#1a3c2e 0%,#2d6a4f 100%)">
+    <div class="auth-box">
+      <div class="auth-logo">
+        <div class="logo-text">🛡️ Admin Panel</div>
+        <div class="logo-sub">GreenMart Administration</div>
+      </div>
+      <div id="admin-login-alert"></div>
+      <div class="form-group">
+        <label>Admin Email</label>
+        <input type="email" id="admin-login-email" placeholder="admin@greenmart.com" value="admin@greenmart.com">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="admin-login-password" placeholder="Admin password" value="admin123">
+      </div>
+      <p style="color:var(--text-light);font-size:0.85rem;margin-bottom:16px">Default: admin@greenmart.com / admin123</p>
+      <button class="btn btn-primary w-full" onclick="loginAdmin()">🛡️ Admin Login</button>
+      <div class="auth-switch" style="margin-top:16px"><a onclick="showPage('page-landing')">← Back to Home</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PAGE: ADMIN DASHBOARD
+============================================================ -->
+<div class="page" id="page-admin-dashboard">
+  <div id="admin-nav-placeholder"></div>
+  <div class="admin-layout">
+    <div class="admin-sidebar">
+      <div class="admin-sidebar-title">Navigation</div>
+      <div class="sidebar-link active" onclick="showAdminPage('dashboard')"><span class="sidebar-icon">📊</span> Dashboard</div>
+      <div class="sidebar-link" onclick="showAdminPage('products')"><span class="sidebar-icon">🌱</span> Products</div>
+      <div class="sidebar-link" onclick="showAdminPage('orders')"><span class="sidebar-icon">📦</span> Orders</div>
+      <div class="sidebar-link" onclick="showAdminPage('customers')"><span class="sidebar-icon">👥</span> Customers</div>
+      <div class="sidebar-link" onclick="logoutAdmin()" style="margin-top:32px;color:rgba(255,100,100,0.8)"><span class="sidebar-icon">🚪</span> Logout</div>
+    </div>
+    <div class="admin-main" id="admin-content">
+      <!-- Filled by JS -->
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
